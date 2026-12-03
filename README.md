@@ -15,6 +15,8 @@ un índice binario propio y uno de Apache Lucene, ambos con las mismas política
 | `normalizacion/java` | `PaleoAnalyzer` para Lucene 9.12.1 (Gradle) |
 | `normalizacion/pruebas/golden.tsv` | Casos que ambas implementaciones deben cumplir |
 | `normalizacion/herramientas/` | Generación de lemas y golden, verificación Python ↔ Lucene |
+| `indexador_manual/` | Indexador propio en Python: índice TF-IDF en archivo binario (formato en `indexador/formato.py`), configuración en `indexador.conf` |
+| `indices/` | Índices generados (no van en git): `indices/manual/*.idx` y `estadisticas.csv` |
 
 ## Requisitos
 
