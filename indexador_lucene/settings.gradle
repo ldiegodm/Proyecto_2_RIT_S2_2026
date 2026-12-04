@@ -1,0 +1,6 @@
+rootProject.name = 'indexador-lucene'
+
+// La normalizacion (PaleoAnalyzer) vive en ../normalizacion/java y se usa tal cual, sin copiarla:
+// Gradle la compila como parte de esta construccion (composite build) y sustituye la dependencia
+// paleobusca:paleonorm por ese proyecto. Asi el indexador propio y el de Lucene comparten el codigo.
+includeBuild('../normalizacion/java')
