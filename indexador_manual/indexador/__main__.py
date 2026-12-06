@@ -4,6 +4,7 @@
     python -m indexador construir --perfil ../normalizacion/perfiles/p3_completo.conf
     python -m indexador resumen ../indices/manual/p2_stemming_vbyte.idx
     python -m indexador termino ../indices/manual/p2_stemming_vbyte.idx fossil
+    python -m indexador vocabulario ../indices/manual/p2_stemming_vbyte.idx p2_manual.tsv
     python -m indexador buscar  ../indices/manual/p2_stemming_vbyte.idx "when did stegosaurus live"
 """
 
@@ -74,6 +75,14 @@ def cmd_termino(args):
             print(f"  ... {len(lista) - args.mostrar:,} mas")
 
 
+def cmd_vocabulario(args):
+    """Exporta termino<TAB>df<TAB>cf para compararlo con el vocabulario de Lucene."""
+    with Indice(args.indice) as ix, open(args.salida, "w", encoding="utf-8", newline="\n") as f:
+        for termino, df, cf in ix.vocabulario():
+            f.write(f"{termino}\t{df}\t{cf}\n")
+        print(f"{ix.n_terminos:,} terminos escritos en {args.salida}")
+
+
 def cmd_buscar(args):
     sys.path.insert(0, str(RAIZ_REPO / "normalizacion" / "python"))
     from paleonorm import Normalizador
@@ -121,6 +130,11 @@ def main(argv=None):
     p.add_argument("termino")
     p.add_argument("--mostrar", type=int, default=10)
     p.set_defaults(func=cmd_termino)
+
+    p = sub.add_parser("vocabulario", help="exporta termino<TAB>df<TAB>cf (para comparar con Lucene)")
+    p.add_argument("indice")
+    p.add_argument("salida")
+    p.set_defaults(func=cmd_vocabulario)
 
     p = sub.add_parser("buscar", help="consulta por similitud del coseno")
     p.add_argument("indice")

@@ -143,6 +143,13 @@ def test_busqueda_coseno(coleccion):
         assert ix.buscar(["the"]) == []
 
 
+def test_vocabulario_con_df_y_cf(coleccion):
+    ruta, _ = indexar(coleccion)
+    with Indice(ruta) as ix:
+        # cf = ocurrencias totales: egg 1 + 3, fossil 2
+        assert list(ix.vocabulario()) == [("bone", 2, 2), ("egg", 2, 4), ("fossil", 1, 2), ("nest", 1, 1)]
+
+
 def test_fija_y_vbyte_dan_lo_mismo(coleccion, tmp_path):
     ruta_vb, e_vb = indexar(coleccion, codificacion="vbyte")
     ruta_fija, e_fija = indexar(coleccion, codificacion="fija")

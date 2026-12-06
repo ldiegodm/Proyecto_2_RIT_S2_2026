@@ -16,7 +16,7 @@ un índice binario propio y uno de Apache Lucene, ambos con las mismas política
 | `normalizacion/pruebas/golden.tsv` | Casos que ambas implementaciones deben cumplir |
 | `normalizacion/herramientas/` | Generación de lemas y golden, verificación Python ↔ Lucene |
 | `indexador_manual/` | Indexador propio en Python: índice TF-IDF en archivo binario (formato en `indexador/formato.py`), configuración en `indexador.conf` |
-| `indices/` | Índices generados (no van en git): `indices/manual/*.idx` y `estadisticas.csv` |
+| `indexador_manual/RESULTADOS.md` | Mediciones de los 3 índices propios, comparación con Lucene y recorrido del archivo con `hexdump -C` |
 | `indexador_lucene/` | Indexador con Apache Lucene 9.12.1 (Gradle): programa, configuración, pruebas y mediciones |
 | `indexador_lucene/LUCENE_INTERNO.md` | Cómo guarda Lucene el índice: segmentos, archivos, compresión, fórmula de pesos |
 | `indexador_lucene/RESULTADOS.md` | Mediciones de los 3 índices de Lucene y comparación con la normalización de Python |

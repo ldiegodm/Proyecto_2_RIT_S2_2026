@@ -85,6 +85,14 @@ class Indice:
         _, df, idf, inicio, fin = self.entrada(i)
         return df, idf, formato.decodificar_lista(self.datos, inicio, fin, self.codificacion)
 
+    def vocabulario(self):
+        """Recorre todo el vocabulario en orden: (termino, df, cf), con cf = suma de los tf de
+        la lista. Es el formato que usa indexador_lucene/herramientas/comparar_vocabularios.py."""
+        for i in range(self.n_terminos):
+            termino, df, _, inicio, fin = self.entrada(i)
+            lista = formato.decodificar_lista(self.datos, inicio, fin, self.codificacion)
+            yield termino, df, sum(tf for _, tf in lista)
+
     # ------------------------------------------------------------ consulta
     def buscar(self, terminos_consulta, k=10):
         """Modelo vectorial: ranking por coseno entre la consulta y cada documento.
